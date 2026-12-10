@@ -12,7 +12,6 @@ class HttpPizzaService implements PizzaService {
           headers: {
             'Content-Type': 'application/json',
           },
-          credentials: 'include',
         };
 
         const authToken = localStorage.getItem('token');
@@ -43,7 +42,9 @@ class HttpPizzaService implements PizzaService {
 
   async updateUser(updatedUser: User): Promise<User> {
     const { user, token } = await this.callEndpoint(`/api/user/${updatedUser.id}`, 'PUT', updatedUser);
-    localStorage.setItem('token', token);
+    if (token) {
+      localStorage.setItem('token', token);
+    }
     return Promise.resolve(user);
   }
 
